@@ -653,6 +653,7 @@ function action(){
 /* ---- توليد العقبات والمكافآت ---- */
 /* المغناطيس: أول واحد بعد 4 صناديق، وبعد كده كل 8 صناديق */
 var MAGNET_FIRST_BOXES = 4, MAGNET_EVERY_BOXES = 8;
+var MAGNET_STREAM_IDX = (function(){ var a = [], i; for (i = 0; i < PICKUP_TYPES.length; i++){ if (!PICKUP_TYPES[i].power) a.push(i); } return a; })();
 function magnetNeed(){
   return (S.magnetCount || 0) === 0 ? MAGNET_FIRST_BOXES : MAGNET_EVERY_BOXES;
 }
@@ -872,7 +873,7 @@ function update(dt){
       S.magSpawn = (S.magSpawn || 0) - dt;
       if (S.magSpawn <= 0){
         S.magSpawn = 0.42;
-        var mt = PICKUP_TYPES[Math.floor(Math.random() * 4)];
+        var mt = PICKUP_TYPES[MAGNET_STREAM_IDX[Math.floor(Math.random() * MAGNET_STREAM_IDX.length)]];
         pickups.push({
           kind: mt.kind, pts: mt.points, power: false,
           x: W + P * 0.35, h: P * (0.95 + Math.random() * 1.9),
